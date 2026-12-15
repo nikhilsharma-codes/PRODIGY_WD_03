@@ -1,0 +1,186 @@
+/* Colors */
+:root {
+  --navy: #0f1b33;
+  --navy-light: #1a2a4a;
+  --navy-border: #2c4068;
+  --text: #e8edf5;
+  --text-muted: #9aa8c2;
+  --coral: #ff6b6b;
+  --teal: #2ec4b6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: var(--navy);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.game {
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+/* Turn / result message */
+.status {
+  font-size: 1.15rem;
+  min-height: 28px;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.status.x {
+  color: var(--coral);
+}
+
+.status.o {
+  color: var(--teal);
+}
+
+.status.draw {
+  color: var(--text-muted);
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  background-color: var(--navy-light);
+  border: 2px solid var(--navy-border);
+  border-radius: 8px;
+  font-size: 3rem;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* Hover only on empty cells while the game is running */
+.board:not(.game-over) .cell:not(.x):not(.o):hover {
+  background-color: #223558;
+  border-color: var(--text-muted);
+}
+
+.cell.x {
+  color: var(--coral);
+  cursor: default;
+}
+
+.cell.o {
+  color: var(--teal);
+  cursor: default;
+}
+
+.board.game-over .cell {
+  cursor: default;
+}
+
+/* Winning cells */
+.cell.win.x {
+  background-color: rgba(255, 107, 107, 0.18);
+  border-color: var(--coral);
+}
+
+.cell.win.o {
+  background-color: rgba(46, 196, 182, 0.18);
+  border-color: var(--teal);
+}
+
+/* Restart button */
+.restart-btn {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background-color: transparent;
+  border: 2px solid var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.restart-btn:hover {
+  background-color: var(--text);
+  border-color: var(--text);
+  color: var(--navy);
+}
+
+/* Keyboard focus */
+.cell:focus-visible,
+.restart-btn:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .cell {
+    font-size: 2.4rem;
+  }
+
+  .board {
+    gap: 8px;
+  }
+}
+
+/* Game mode buttons */
+.modes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mode-btn {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-muted);
+  background-color: transparent;
+  border: 2px solid var(--navy-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.mode-btn:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+.mode-btn.active {
+  background-color: var(--navy-light);
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.mode-btn:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
